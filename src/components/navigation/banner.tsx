@@ -18,7 +18,7 @@ export function Banner({ title }: { title: string }) {
             </span>
           </span>
         </h1>
-        <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-8">
+        <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-8">
           <div className="flex flex-col items-center gap-1">
             <Image
               src="/images/bwb-logo.svg"
@@ -30,12 +30,25 @@ export function Banner({ title }: { title: string }) {
             />
             <span className="text-muted-foreground text-xs">IU-Nr. 50168</span>
           </div>
-          <div aria-hidden="true" className="bg-border hidden h-10 w-px sm:block" />
-          <div className="flex items-center gap-2">
-            <Flame aria-hidden="true" className="text-accent size-6 shrink-0" />
-            <span className="text-muted-foreground text-xs">
-              Eingetragen bei NBB Berlin unter der Zulassungsnummer: 21632
-            </span>
+          <div
+            aria-hidden="true"
+            className="bg-muted-foreground/30 hidden w-px self-stretch sm:block"
+          />
+          <div className="flex flex-col items-center gap-1">
+            <div className="flex h-14 items-center gap-2">
+              <Flame aria-hidden="true" className="text-accent size-8 shrink-0" />
+              <span className="text-primary max-w-56 text-center text-sm leading-tight font-semibold text-balance">
+                Eingetragen bei der{" "}
+                <abbr
+                  title="Netzgesellschaft Berlin-Brandenburg"
+                  className="no-underline"
+                >
+                  NBB
+                </abbr>{" "}
+                Berlin
+              </span>
+            </div>
+            <span className="text-muted-foreground text-xs">Zulassungs-Nr. 21632</span>
           </div>
         </div>
       </div>
