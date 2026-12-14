@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Flame } from "lucide-react";
 
 import { Contact } from "@/components/footer/contact";
 
@@ -17,16 +18,38 @@ export function Banner({ title }: { title: string }) {
             </span>
           </span>
         </h1>
-        <div className="flex flex-col items-center gap-1">
-          <Image
-            src="/images/bwb-logo.svg"
-            alt="Berliner Wasserbetriebe"
-            width={170}
-            height={56}
-            className="dark:invert"
-            priority
+        <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-8">
+          <div className="flex flex-col items-center gap-1">
+            <Image
+              src="/images/bwb-logo.svg"
+              alt="Berliner Wasserbetriebe"
+              width={170}
+              height={56}
+              className="dark:invert"
+              priority
+            />
+            <span className="text-muted-foreground text-xs">IU-Nr. 50168</span>
+          </div>
+          <div
+            aria-hidden="true"
+            className="bg-muted-foreground/30 hidden w-px self-stretch sm:block"
           />
-          <span className="text-muted-foreground text-xs">IU-Nr. 00020131</span>
+          <div className="flex flex-col items-center gap-1">
+            <div className="flex items-center gap-2 sm:h-14">
+              <Flame aria-hidden="true" className="text-accent size-8 shrink-0" />
+              <span className="text-primary max-w-56 text-center text-sm leading-tight font-semibold text-balance">
+                Eingetragen bei der{" "}
+                <abbr
+                  title="Netzgesellschaft Berlin-Brandenburg"
+                  className="no-underline"
+                >
+                  NBB
+                </abbr>{" "}
+                Berlin
+              </span>
+            </div>
+            <span className="text-muted-foreground text-xs">Zulassungs-Nr. 21632</span>
+          </div>
         </div>
       </div>
       <div className="bg-secondary/70 text-primary hover:bg-secondary/90 sticky top-0 z-10 mb-2 flex h-8 justify-around gap-2 text-xs backdrop-blur-sm transition-colors duration-300 sm:justify-center sm:gap-2 md:gap-10 md:text-sm lg:text-lg">
