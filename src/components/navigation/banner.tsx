@@ -35,7 +35,7 @@ export function Banner({ title }: { title: string }) {
             className="bg-muted-foreground/30 hidden w-px self-stretch sm:block"
           />
           <div className="flex flex-col items-center gap-1">
-            <div className="flex h-14 items-center gap-2">
+            <div className="flex items-center gap-2 sm:h-14">
               <Flame aria-hidden="true" className="text-accent size-8 shrink-0" />
               <span className="text-primary max-w-56 text-center text-sm leading-tight font-semibold text-balance">
                 Eingetragen bei der{" "}
