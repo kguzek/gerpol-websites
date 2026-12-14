@@ -51,7 +51,7 @@ export default function TraumBadLayout({ children }: { children: ReactNode }) {
       <main className="grow px-4 sm:px-10 md:px-28">{children}</main>
       <Footer
         contactFromEmail={`Traum Bad <traum-bad@${DAS_PROFITEAM}>`}
-        ctaText="Suchen Sie nach Möbelmontagediensten?"
+        ctaText="Suchen Sie einen Fachmann für Sanitär- und Heizungsinstallation?"
         ctaLabel={`Besuchen Sie ${DAS_PROFITEAM_URL}`}
         ctaUrl={DAS_PROFITEAM_URL}
       />

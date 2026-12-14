@@ -9,9 +9,9 @@ import { DAS_PROFITEAM, DAS_PROFITEAM_URL, TRAUM_BAD_URL } from "@/lib/constants
 
 export const metadata: Metadata = {
   title:
-    "Machulec - IKEA Möbelmontage, Küchenbau, Fliesenarbeiten & mehr | Das Profiteam",
+    "Machulec - Badsanierung, Sanitär, Heizung, Fliesenarbeiten & mehr | Das Profiteam",
   description:
-    "Wenn Sie einen guten Fachmann für Fliesen, Bad Komplettsanierung, Renovierung oder Küchenplanung in Berlin suchen, dann sind Sie bei uns genau richtig.",
+    "Wenn Sie einen guten Fachmann für Fliesen, Bad Komplettsanierung, Renovierung oder Sanitär- und Heizungsinstallation in Berlin suchen, dann sind Sie bei uns genau richtig.",
   metadataBase: new URL(DAS_PROFITEAM_URL),
   alternates: {
     canonical: "/",
@@ -21,22 +21,21 @@ export const metadata: Metadata = {
       url: "/images/das-profiteam/og-image.png",
       width: 1200,
       height: 630,
-      alt: "IKEA Möbelmontage, Küchenbau, Fliesenarbeiten & mehr",
+      alt: "Badsanierung, Sanitär, Heizung, Fliesenarbeiten & mehr",
       type: "image/png",
     },
     title:
-      "Das Profiteam – IKEA Möbelmontage, Küchenbau, Fliesenarbeiten & mehr | Machulec Gerpol",
+      "Das Profiteam – Badsanierung, Sanitär, Heizung, Fliesenarbeiten & mehr | Machulec Gerpol",
     description:
-      "Wenn Sie einen guten Fachmann für Fliesen, Bad Komplettsanierung, Renovierung oder Küchenplanung in Berlin suchen, dann sind Sie bei uns genau richtig.",
+      "Wenn Sie einen guten Fachmann für Fliesen, Bad Komplettsanierung, Renovierung oder Sanitär- und Heizungsinstallation in Berlin suchen, dann sind Sie bei uns genau richtig.",
     siteName: "Machulec – Das Profiteam",
   },
   keywords: [
-    "IKEA Möbelmontage",
-    "Küchenbau",
+    "Sanitärinstallation",
+    "Heizungsinstallation",
     "Fliesenarbeiten",
     "Bad Komplettsanierung",
     "Renovierung",
-    "Küchenplanung",
     "Berlin",
   ],
 };
