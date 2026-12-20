@@ -41,6 +41,10 @@ jobs:
         run: pnpm run lint
         if: always()
 
+      - name: Check unused code and dependencies
+        run: pnpm run knip
+        if: always()
+
       - name: Check unavailable action analytics
         run: node --test scripts/check-analytics.mjs
         if: always()

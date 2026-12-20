@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 import { handleRejectedFiles } from "./file-validation";
 
-export interface FileInputProps extends React.HTMLAttributes<HTMLDivElement> {
+interface FileInputProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
    * Value of the uploader.
    * @type File[]
@@ -128,7 +128,6 @@ const FileInput = function FileInput(props: FileInputProps) {
               <div className="rounded-full border border-dashed p-3">
                 <UploadIcon className="text-muted-foreground size-7" aria-hidden="true" />
               </div>
-              {/* Extract with Children for custom rendering options */}
               {isDragActive ? (
                 <FileInputActiveContent>
                   <p className="text-muted-foreground font-medium">
@@ -251,4 +250,4 @@ const FileInputContent = React.forwardRef<
 });
 FileInputContent.displayName = "UploadShad.FileInput.FileInputContent";
 
-export { FileInput, FileInputContent, FileInputActiveContent };
+export { FileInput };
