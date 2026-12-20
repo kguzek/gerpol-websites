@@ -70,16 +70,17 @@ function staticDevPages(): Plugin {
     configureServer(server) {
       return () => {
         server.middlewares.use(async (req, res, next) => {
-          const url = new URL(
-            req.url ?? "/",
-            `http://${req.headers.host ?? "localhost"}`,
-          );
+          const accept = req.headers.accept;
           if (
-            !req.headers.accept?.includes("text/html") ||
-            url.pathname.startsWith("/@")
+            (req.method !== "GET" && req.method !== "HEAD") ||
+            (accept && !accept.includes("text/html") && !accept.includes("*/*"))
           ) {
             return next();
           }
+          const url = new URL(
+            req.originalUrl ?? req.url ?? "/",
+            `http://${req.headers.host ?? "localhost"}`,
+          );
           try {
             const { resolvePage, render } = await server.ssrLoadModule(
               "/src/entry-server.tsx",
