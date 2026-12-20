@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 
-import { trackUnavailable } from "../src/lib/analytics.ts";
+import { trackUnavailable, UMAMI_SCRIPT_ID } from "../src/lib/analytics.ts";
 
 const nextTurn = () => new Promise((resolve) => setImmediate(resolve));
 
 function setup(track, script) {
   globalThis.window = { umami: track === undefined ? undefined : { track } };
   globalThis.document = {
-    getElementById: (id) => (id === "umami" ? script : null),
+    getElementById: (id) => (id === UMAMI_SCRIPT_ID ? script : null),
   };
 }
 
@@ -43,7 +43,7 @@ for (const [description, track] of [
   ],
   ["rejects asynchronously", () => Promise.reject(new Error("blocked"))],
 ]) {
-  test(`submission is unaffected when analytics is ${description}`, async () => {
+  test(`submission is unaffected by analytics: ${description}`, async () => {
     setup(track);
     assert.doesNotThrow(() => trackUnavailable("contact-form", 0));
     await nextTurn();

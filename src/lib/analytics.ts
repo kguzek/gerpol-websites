@@ -1,3 +1,5 @@
+export const UMAMI_SCRIPT_ID = "umami-tracker";
+
 type UnavailableAction = "contact-form" | "attachment-upload";
 type Track = (
   event: string,
@@ -32,7 +34,7 @@ export function trackUnavailable(action: UnavailableAction, attachmentCount: num
     send(track);
   } else {
     document
-      .getElementById("umami")
+      .getElementById(UMAMI_SCRIPT_ID)
       ?.addEventListener("load", () => send(), { once: true });
   }
 }

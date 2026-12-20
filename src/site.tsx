@@ -6,6 +6,7 @@ import RootLayout from "./app/layout";
 import NotFound from "./app/not-found";
 import TraumBadLayout, { metadata as traumBadMetadata } from "./app/traum-bad/layout";
 import TraumBad from "./app/traum-bad/page";
+import { UMAMI_SCRIPT_ID } from "./lib/analytics";
 import { DAS_PROFITEAM, TRAUM_BAD } from "./lib/constants";
 
 const sites = {
@@ -73,7 +74,7 @@ export function SiteHead({ site, notFound }: Page) {
       {metadata && (
         <>
           <script
-            id="umami"
+            id={UMAMI_SCRIPT_ID}
             defer
             src="https://analytics.guzek.uk/script.js"
             data-website-id={metadata.umamiId}

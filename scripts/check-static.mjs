@@ -38,6 +38,11 @@ for (const [site, heading, analyticsId] of sites) {
     assert.match(home.body, /Kontakt aufnehmen/);
     assert.ok(home.body.includes(`rel="canonical" href="https://${host}"`));
     assert.ok(home.body.includes(`data-website-id="${analyticsId}"`));
+    assert.match(
+      home.body,
+      /<script id="umami-tracker"[^>]+src="https:\/\/analytics\.guzek\.uk\/script\.js"/,
+    );
+    assert.doesNotMatch(home.body, /id="umami"/);
 
     const assets = [...home.body.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(
       ([, path]) => path,
