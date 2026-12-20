@@ -1,5 +1,6 @@
 import { useState, useSyncExternalStore } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Turnstile } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -22,6 +23,8 @@ import { Textarea } from "../ui/textarea";
 import { FileInput, UploadShad } from "../uploadshad";
 
 const subscribe = () => () => {};
+const turnstileSiteKey = "0x4AAAAAAA__yOCf1_23CO_8";
+const turnstileOptions = { language: "de", responseField: false } as const;
 
 export function ContactForm() {
   const [showAttachmentsSection, setShowAttachmentsSection] = useState(false);
@@ -153,6 +156,9 @@ export function ContactForm() {
             )}
           />
         )}
+        <FormItem className="min-h-[71px] sm:col-span-2">
+          <Turnstile siteKey={turnstileSiteKey} options={turnstileOptions} />
+        </FormItem>
         <Button type="submit" className="sm:col-span-2" disabled={!isHydrated}>
           Senden
         </Button>
