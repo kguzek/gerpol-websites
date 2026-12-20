@@ -48,8 +48,9 @@ export function ContactForm() {
         method="dialog"
         noValidate
         onSubmit={form.handleSubmit(({ attachments }) => {
-          trackUnavailable("contact-form");
-          if (attachments.length) trackUnavailable("attachment-upload");
+          trackUnavailable("contact-form", attachments.length);
+          if (attachments.length)
+            trackUnavailable("attachment-upload", attachments.length);
           toast.error(
             attachments.length
               ? "Das Senden von Nachrichten und Anhängen ist vorübergehend nicht verfügbar."

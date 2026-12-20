@@ -2,14 +2,19 @@ type UnavailableAction = "contact-form" | "attachment-upload";
 
 declare global {
   interface Window {
-    umami?: { track: (event: string) => Promise<unknown> | undefined };
+    umami?: {
+      track: (
+        event: string,
+        data: { attachmentCount: number },
+      ) => Promise<unknown> | undefined;
+    };
   }
 }
 
-export function trackUnavailable(action: UnavailableAction) {
+export function trackUnavailable(action: UnavailableAction, attachmentCount: number) {
   const send = () => {
     void Promise.resolve()
-      .then(() => window.umami?.track(`${action}-unavailable`))
+      .then(() => window.umami?.track(`${action}-unavailable`, { attachmentCount }))
       .catch(() => undefined);
   };
 

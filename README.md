@@ -30,7 +30,7 @@ After `pnpm build`, run `pnpm export:site das-profiteam` or `pnpm export:site tr
 
 ## Contact form
 
-The contact form validates and stages attachments in the browser. At submission it displays an unavailable message and records `contact-form-unavailable` in the site's existing Umami project. If the submission includes attachments, it also records `attachment-upload-unavailable`. Neither event includes form data or file details. The phone and email links remain available.
+The contact form validates and stages attachments in the browser. At submission it displays an unavailable message and records `contact-form-unavailable` in the site's existing Umami project. If the submission includes attachments, it also records `attachment-upload-unavailable`. The events include only the attachment count, without form fields or file details. The phone and email links remain available.
 
 ## Copyright
 
