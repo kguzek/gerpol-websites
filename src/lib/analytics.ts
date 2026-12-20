@@ -8,9 +8,9 @@ declare global {
 
 export function trackUnavailable(action: UnavailableAction) {
   const send = () => {
-    void Promise.resolve(window.umami?.track(`${action}-unavailable`)).catch(
-      () => undefined,
-    );
+    void Promise.resolve()
+      .then(() => window.umami?.track(`${action}-unavailable`))
+      .catch(() => undefined);
   };
 
   if (window.umami) {

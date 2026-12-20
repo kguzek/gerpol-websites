@@ -68,29 +68,37 @@ function staticDevPages(): Plugin {
   return {
     name: "static-dev-pages",
     configureServer(server) {
-      server.middlewares.use(async (req, res, next) => {
-        const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
-        if (!req.headers.accept?.includes("text/html") || url.pathname.startsWith("/@")) {
-          return next();
-        }
-        try {
-          const { resolvePage, render } = await server.ssrLoadModule(
-            "/src/entry-server.tsx",
+      return () => {
+        server.middlewares.use(async (req, res, next) => {
+          const url = new URL(
+            req.url ?? "/",
+            `http://${req.headers.host ?? "localhost"}`,
           );
-          const page = resolvePage(url.hostname, url.pathname);
-          const template = await readFile(
-            new URL("./index.html", import.meta.url),
-            "utf8",
-          );
-          const html = await server.transformIndexHtml(url.pathname, template);
-          res.statusCode = page.notFound ? 404 : 200;
-          res.setHeader("Content-Type", "text/html; charset=utf-8");
-          res.end(render(html, page));
-        } catch (error) {
-          if (error instanceof Error) server.ssrFixStacktrace(error);
-          next(error);
-        }
-      });
+          if (
+            !req.headers.accept?.includes("text/html") ||
+            url.pathname.startsWith("/@")
+          ) {
+            return next();
+          }
+          try {
+            const { resolvePage, render } = await server.ssrLoadModule(
+              "/src/entry-server.tsx",
+            );
+            const page = resolvePage(url.hostname, url.pathname);
+            const template = await readFile(
+              new URL("./index.html", import.meta.url),
+              "utf8",
+            );
+            const html = await server.transformIndexHtml(url.pathname, template);
+            res.statusCode = page.notFound ? 404 : 200;
+            res.setHeader("Content-Type", "text/html; charset=utf-8");
+            res.end(render(html, page));
+          } catch (error) {
+            if (error instanceof Error) server.ssrFixStacktrace(error);
+            next(error);
+          }
+        });
+      };
     },
   };
 }

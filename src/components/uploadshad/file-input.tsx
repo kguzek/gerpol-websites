@@ -69,7 +69,7 @@ interface FileCardProps extends React.HTMLAttributes<HTMLDivElement> {
   onRemove: () => void;
 }
 
-const FileInput = React.forwardRef<HTMLInputElement, FileInputProps>((props, ref) => {
+const FileInput = function FileInput(props: FileInputProps) {
   const {
     className,
     maxfiles = 1,
@@ -123,12 +123,8 @@ const FileInput = React.forwardRef<HTMLInputElement, FileInputProps>((props, ref
             )}
             {...dropzoneProps}
           >
-            <input {...getInputProps()} />
-            <div
-              ref={ref}
-              {...props}
-              className="flex flex-col items-center justify-center gap-4 sm:px-5"
-            >
+            <input {...getInputProps({ "aria-label": "Dateien auswählen" })} />
+            <div className="flex flex-col items-center justify-center gap-4 sm:px-5">
               <div className="rounded-full border border-dashed p-3">
                 <UploadIcon className="text-muted-foreground size-7" aria-hidden="true" />
               </div>
@@ -179,8 +175,7 @@ const FileInput = React.forwardRef<HTMLInputElement, FileInputProps>((props, ref
       ) : null}
     </div>
   );
-});
-FileInput.displayName = "FileInput";
+};
 
 const FileInputCard = React.forwardRef<HTMLDivElement, FileCardProps>(
   ({ file, onRemove, ...props }, ref) => {

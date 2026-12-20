@@ -10,5 +10,5 @@ RUN pnpm run build
 
 FROM docker.io/nginx:stable-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=builder /app/dist/ /usr/share/nginx/html/
+COPY --from=builder /app/dist/ /srv/gerpol/
 EXPOSE 3000
