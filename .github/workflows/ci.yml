@@ -41,11 +41,15 @@ jobs:
         run: pnpm run lint
         if: always()
 
+      - name: Check unavailable action analytics
+        run: node --test scripts/check-analytics.mjs
+        if: always()
+
       - name: Build and verify the nginx image
         run: |
           docker build --file Containerfile --tag gerpol-websites:ci .
           container=$(docker run --rm --detach --publish 127.0.0.1:38073:3000 gerpol-websites:ci)
           trap 'docker stop "$container"' EXIT
-          curl --retry 5 --retry-connrefused --silent --show-error --output /dev/null http://127.0.0.1:38073/
+          curl --retry 5 --retry-all-errors --silent --show-error --output /dev/null http://127.0.0.1:38073/
           node scripts/check-static.mjs http://127.0.0.1:38073
         if: always()

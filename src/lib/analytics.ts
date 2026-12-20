@@ -1,26 +1,38 @@
 type UnavailableAction = "contact-form" | "attachment-upload";
+type Track = (
+  event: string,
+  data: { attachmentCount: number },
+) => Promise<unknown> | undefined;
 
 declare global {
   interface Window {
-    umami?: {
-      track: (
-        event: string,
-        data: { attachmentCount: number },
-      ) => Promise<unknown> | undefined;
-    };
+    umami?: { track: Track };
+  }
+}
+
+function getTracker() {
+  try {
+    const analytics = window.umami;
+    const track = analytics?.track;
+    return typeof track === "function" ? track.bind(analytics) : undefined;
+  } catch {
+    return undefined;
   }
 }
 
 export function trackUnavailable(action: UnavailableAction, attachmentCount: number) {
-  const send = () => {
+  const send = (track = getTracker()) => {
     void Promise.resolve()
-      .then(() => window.umami?.track(`${action}-unavailable`, { attachmentCount }))
+      .then(() => track?.(`${action}-unavailable`, { attachmentCount }))
       .catch(() => undefined);
   };
 
-  if (window.umami) {
-    send();
+  const track = getTracker();
+  if (track) {
+    send(track);
   } else {
-    document.getElementById("umami")?.addEventListener("load", send, { once: true });
+    document
+      .getElementById("umami")
+      ?.addEventListener("load", () => send(), { once: true });
   }
 }
