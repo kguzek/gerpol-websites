@@ -1,21 +1,18 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Script from "next/script";
 
+import type { SiteMetadata } from "@/lib/types";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Banner } from "@/components/navigation/banner";
-import { DAS_PROFITEAM, DAS_PROFITEAM_URL, TRAUM_BAD_URL } from "@/lib/constants";
+import { DAS_PROFITEAM_URL, TRAUM_BAD_URL } from "@/lib/constants";
 
-export const metadata: Metadata = {
+export const metadata: SiteMetadata = {
+  umamiId: "c8d22e90-35e4-4ffa-9c01-ee80aaa2954a",
   title:
     "Traum Bad – Professionelle Badsanierung & Renovierung in Berlin | Ihr Experte für Traumbäder",
   description:
     "Von der schnellen Badewannen-Reparatur bis zur Komplettsanierung: Wir verwandeln Ihr Badezimmer in eine Wohlfühl-Oase mit festen Preisen und deutschlandweitem Service.",
-  metadataBase: new URL(TRAUM_BAD_URL),
-  alternates: {
-    canonical: "/",
-  },
+  canonical: TRAUM_BAD_URL,
   openGraph: {
     images: {
       url: "/images/traum-bad/og-image.png",
@@ -50,16 +47,10 @@ export default function TraumBadLayout({ children }: { children: ReactNode }) {
       <Hero />
       <main className="grow px-4 sm:px-10 md:px-28">{children}</main>
       <Footer
-        contactFromEmail={`Traum Bad <traum-bad@${DAS_PROFITEAM}>`}
         ctaText="Suchen Sie einen Fachmann für Sanitär- und Heizungsinstallation?"
         ctaLabel={`Besuchen Sie ${DAS_PROFITEAM_URL}`}
         ctaUrl={DAS_PROFITEAM_URL}
       />
-      <Script
-        defer
-        src="https://analytics.guzek.uk/script.js"
-        data-website-id="c8d22e90-35e4-4ffa-9c01-ee80aaa2954a"
-      ></Script>
     </>
   );
 }

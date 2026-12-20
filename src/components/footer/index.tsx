@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { House } from "lucide-react";
 
 import { Heading } from "../heading";
@@ -7,12 +6,10 @@ import { Contact } from "./contact";
 import { ContactForm } from "./contact-form";
 
 export function Footer({
-  contactFromEmail,
   ctaText,
   ctaLabel,
   ctaUrl,
 }: {
-  contactFromEmail: string;
   ctaLabel: string;
   ctaText: string;
   ctaUrl: string;
@@ -22,7 +19,7 @@ export function Footer({
       <div className="text-center">
         <p>{ctaText}</p>
         <Button asChild variant="outline" className="my-4">
-          <Link href={ctaUrl}>{ctaLabel}</Link>
+          <a href={ctaUrl}>{ctaLabel}</a>
         </Button>
       </div>
       <Heading>Kontakt aufnehmen</Heading>
@@ -33,17 +30,17 @@ export function Footer({
           </div>
           <Contact />
         </address>
-        <ContactForm fromEmail={contactFromEmail} />
+        <ContactForm />
       </div>
       <hr className="border-accent absolute left-0 w-full" />
       <footer className="mb-2 pt-2 text-center">
         Erstellt mit 🤍 von{" "}
-        <Link
+        <a
           href="https://www.guzek.uk"
           className="text-accent transition-all duration-300 hover:underline"
         >
           Konrad Guzek
-        </Link>
+        </a>
       </footer>
     </div>
   );

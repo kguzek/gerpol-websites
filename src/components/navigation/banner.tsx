@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Flame } from "lucide-react";
 
 import { Contact } from "@/components/footer/contact";
@@ -20,13 +19,12 @@ export function Banner({ title }: { title: string }) {
         </h1>
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-8">
           <div className="flex flex-col items-center gap-1">
-            <Image
+            <img
               src="/images/bwb-logo.svg"
               alt="Berliner Wasserbetriebe"
               width={170}
               height={56}
               className="dark:invert"
-              priority
             />
             <span className="text-muted-foreground text-xs">IU-Nr. 50168</span>
           </div>

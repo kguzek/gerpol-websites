@@ -26,20 +26,8 @@ jobs:
           node-version-file: package.json
           cache: "pnpm"
 
-      - name: Setup build cache
-        uses: actions/cache@v6
-        with:
-          path: ${{ github.workspace }}/.next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ hashFiles('**/*.ts', '**/*.tsx') }}
-          restore-keys: |
-            ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Generate typed routes
-        run: pnpm run types:generate
-        if: always()
 
       - name: Check types
         run: pnpm run types:check
@@ -53,6 +41,15 @@ jobs:
         run: pnpm run lint
         if: always()
 
-      - name: Build
-        run: pnpm run build
+      - name: Check unavailable action analytics
+        run: node --test scripts/check-analytics.mjs
+        if: always()
+
+      - name: Build and verify the nginx image
+        run: |
+          docker build --file Containerfile --tag gerpol-websites:ci .
+          container=$(docker run --rm --detach --publish 127.0.0.1:38073:3000 gerpol-websites:ci)
+          trap 'docker stop "$container"' EXIT
+          curl --retry 5 --retry-all-errors --silent --show-error --output /dev/null http://127.0.0.1:38073/
+          node scripts/check-static.mjs http://127.0.0.1:38073
         if: always()

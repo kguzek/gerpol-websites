@@ -10,7 +10,7 @@ const config = {
   ],
   importOrder: [
     "<TYPES>",
-    "^(react|next)(/.+)?$",
+    "^react(/.+)?$",
     "<THIRD_PARTY_MODULES>",
     "",
     "<TYPES>^(@/)",

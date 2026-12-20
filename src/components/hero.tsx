@@ -1,18 +1,15 @@
-import Image from "next/image";
-
-import heroImage from "@/assets/gerpol-hero.jpeg";
+import { SiteImage } from "@/components/ui/site-image";
 
 export function Hero() {
   return (
     <section className="my-2 px-4 sm:px-10 md:px-28 lg:my-10">
       <div className="relative aspect-4/3 overflow-hidden rounded-lg">
-        <Image
-          src={heroImage}
+        <SiteImage
+          src="/images/gerpol-hero.jpeg"
           alt="Machulec Gerpol Hero"
-          fill
           priority
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
-          className="object-cover"
+          className="absolute inset-0 size-full object-cover"
         />
       </div>
     </section>

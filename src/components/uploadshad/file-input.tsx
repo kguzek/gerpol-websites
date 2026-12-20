@@ -1,8 +1,4 @@
-"use client";
-
-import type { ImageLoaderProps } from "next/image";
 import type { DropzoneProps, FileRejection } from "react-dropzone";
-import Image from "next/image";
 import * as React from "react";
 import { UploadIcon, X } from "lucide-react";
 import Dropzone from "react-dropzone";
@@ -13,7 +9,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { formatBytes } from "@/components/uploadshad/utils";
 import { cn } from "@/lib/utils";
 
-import { handleRejectedFiles, useControllableState, useFilesContext } from "./hooks";
+import { handleRejectedFiles } from "./file-validation";
 
 export interface FileInputProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
@@ -22,7 +18,7 @@ export interface FileInputProps extends React.HTMLAttributes<HTMLDivElement> {
    * @default undefined
    * @example value={files}
    */
-  value?: File[];
+  value: File[];
 
   /**
    * Function to be called when the value changes.
@@ -30,7 +26,7 @@ export interface FileInputProps extends React.HTMLAttributes<HTMLDivElement> {
    * @default undefined
    * @example onValueChange={(files) => setFiles(files)}
    */
-  onValueChange?: React.Dispatch<React.SetStateAction<File[]>>;
+  onValueChange: (files: File[]) => void;
 
   /**
    * Accepted file types for the uploader.
@@ -66,107 +62,44 @@ export interface FileInputProps extends React.HTMLAttributes<HTMLDivElement> {
    * @example disabled
    */
   disabled?: boolean;
-
-  customLoader?: (props: ImageLoaderProps) => string;
 }
 
 interface FileCardProps extends React.HTMLAttributes<HTMLDivElement> {
   file: File;
   onRemove: () => void;
-  customLoader?: (props: ImageLoaderProps) => string;
 }
 
-const FileInput = React.forwardRef<HTMLInputElement, FileInputProps>((props, ref) => {
+const FileInput = function FileInput(props: FileInputProps) {
   const {
     className,
     maxfiles = 1,
-    customLoader,
     onValueChange,
-    value: valueProp,
+    value: files,
     disabled = false,
     maxsize = 1024 * 1024 * 2,
     accept = { "image/*": [] },
     ...dropzoneProps
   } = props;
 
-  // Upload Context state
-  // const { uploadedFiles, handleInput } = useContext(UploadContext) as UploadContextType;
-  const { files: uploadedFiles, handleInput } = useFilesContext();
-
-  const [files, setFiles] = useControllableState({
-    prop: valueProp,
-    onChange: onValueChange,
-  });
-
   const onDrop = React.useCallback(
     (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
-      // Display toasts for rejected files
-      handleRejectedFiles(rejectedFiles, maxsize ?? 0);
-      if (acceptedFiles.length === 0) {
-        return;
-      }
+      handleRejectedFiles(rejectedFiles, maxsize);
+      if (acceptedFiles.length === 0) return;
 
-      const newFiles = acceptedFiles.map((file) =>
-        Object.assign(file, {
-          preview: URL.createObjectURL(file),
-        }),
-      );
-      const updatedFiles = files ? [...files, ...newFiles] : newFiles;
-
-      // Validate the Total Number of Files inputed & the current number of uploaded files is less than maxfiles allowed (Assumes maxfiles is defined)
-      if (uploadedFiles.length + updatedFiles.length > maxfiles) {
+      if (files.length + acceptedFiles.length > maxfiles) {
         toast.error("Ups, das geht nicht.", {
-          description: `Sie können nicht mehr als ${maxfiles} Dateien hochladen.`,
+          description: `Sie können nicht mehr als ${maxfiles} Dateien anhängen.`,
           duration: 10000,
         });
         return;
       }
 
-      setFiles(updatedFiles);
-
-      console.log("UploadShad Tracking: InputView - Validated File Input(s)");
-      const target =
-        acceptedFiles.length === 0
-          ? "Datei"
-          : acceptedFiles.length === 1
-            ? "1 Datei"
-            : `${acceptedFiles.length} Dateien`;
-      const uploading = acceptedFiles.length > 1 ? "werden" : "wird";
-      const error = acceptedFiles.length > 1 ? "von" : "der";
-      toast.promise(handleInput(updatedFiles), {
-        loading: `${target} ${uploading} hochgeladen...`,
-        success: () => {
-          // TODO: if s3?
-          // setFiles([]);
-          return `${target} hochgeladen`;
-        },
-        error: `Das Hochladen ${error} ${target} ist fehlgeschlagen`,
-      });
+      onValueChange([...files, ...acceptedFiles]);
     },
-
-    [files, maxfiles, maxsize, handleInput, setFiles, uploadedFiles.length],
+    [files, maxfiles, maxsize, onValueChange],
   );
 
-  function onRemove(index: number) {
-    if (!files) return;
-    const newFiles = files.filter((_, i) => i !== index);
-    setFiles(newFiles);
-    onValueChange?.(newFiles);
-  }
-
-  // Revoke preview url when component unmounts
-  React.useEffect(() => {
-    return () => {
-      if (!files) return;
-      files.forEach((file) => {
-        if (isFileWithPreview(file)) {
-          URL.revokeObjectURL(file.preview);
-        }
-      });
-    };
-  }, []);
-
-  const isDisabled = disabled || (uploadedFiles?.length ?? 0) >= maxfiles;
+  const isDisabled = disabled || files.length >= maxfiles;
 
   return (
     <div className="relative flex w-full flex-col gap-6 overflow-hidden">
@@ -190,12 +123,8 @@ const FileInput = React.forwardRef<HTMLInputElement, FileInputProps>((props, ref
             )}
             {...dropzoneProps}
           >
-            <input {...getInputProps()} />
-            <div
-              ref={ref}
-              {...props}
-              className="flex flex-col items-center justify-center gap-4 sm:px-5"
-            >
+            <input {...getInputProps({ "aria-label": "Dateien auswählen" })} />
+            <div className="flex flex-col items-center justify-center gap-4 sm:px-5">
               <div className="rounded-full border border-dashed p-3">
                 <UploadIcon className="text-muted-foreground size-7" aria-hidden="true" />
               </div>
@@ -238,8 +167,7 @@ const FileInput = React.forwardRef<HTMLInputElement, FileInputProps>((props, ref
               <FileInputCard
                 key={index}
                 file={file}
-                onRemove={() => onRemove(index)}
-                customLoader={customLoader}
+                onRemove={() => onValueChange(files.filter((_, i) => i !== index))}
               />
             ))}
           </div>
@@ -247,20 +175,25 @@ const FileInput = React.forwardRef<HTMLInputElement, FileInputProps>((props, ref
       ) : null}
     </div>
   );
-});
-FileInput.displayName = "FileInput";
+};
 
 const FileInputCard = React.forwardRef<HTMLDivElement, FileCardProps>(
-  ({ file, onRemove, customLoader, ...props }, ref) => {
+  ({ file, onRemove, ...props }, ref) => {
+    const [preview, setPreview] = React.useState<string>();
+
+    React.useEffect(() => {
+      const url = URL.createObjectURL(file);
+      setPreview(url);
+      return () => URL.revokeObjectURL(url);
+    }, [file]);
+
     return (
       <div className="relative flex items-center space-x-4" {...props} ref={ref}>
         <div className="flex flex-1 space-x-4">
-          {isFileWithPreview(file) ? (
-            <Image
-              src={file.preview}
+          {preview ? (
+            <img
+              src={preview}
               alt={file.name}
-              loader={customLoader}
-              quality={30}
               width={48}
               height={48}
               loading="lazy"
@@ -285,7 +218,7 @@ const FileInputCard = React.forwardRef<HTMLDivElement, FileCardProps>(
             onClick={onRemove}
           >
             <X className="size-4" aria-hidden="true" />
-            <span className="sr-only">Remove file</span>
+            <span className="sr-only">Datei entfernen</span>
           </Button>
         </div>
       </div>
@@ -317,9 +250,5 @@ const FileInputContent = React.forwardRef<
   );
 });
 FileInputContent.displayName = "UploadShad.FileInput.FileInputContent";
-
-function isFileWithPreview(file: File): file is File & { preview: string } {
-  return "preview" in file && typeof file.preview === "string";
-}
 
 export { FileInput, FileInputContent, FileInputActiveContent };

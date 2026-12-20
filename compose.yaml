@@ -3,15 +3,9 @@ services:
     build:
       context: .
       dockerfile: ./Containerfile
-      args:
-        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY}
     image: gerpol-websites:main
     pull_policy: build
     restart: unless-stopped
     container_name: gerpol_websites
     ports:
       - ${GERPOL_PORT:-3000}:3000
-    environment:
-      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY}
-      RESEND_API_KEY: ${RESEND_API_KEY}
-      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY}

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Mail, MapPin, User } from "lucide-react";
 
 import { EMAIL_ADDRESS } from "@/lib/constants";
@@ -34,12 +33,12 @@ export function Contact({
         })}
       >
         <Printer className="text-accent" />
-        <Link
+        <a
           href="tel:+493054826707"
           className="hover:text-accent transition-colors duration-300"
         >
           030 54 82 67 07
-        </Link>
+        </a>
       </div> */}
       <div
         className={cn("items-center gap-1", {
@@ -48,12 +47,12 @@ export function Contact({
         })}
       >
         <Mail className="text-accent" />
-        <Link
+        <a
           href={`mailto:${EMAIL_ADDRESS}`}
           className="hover:text-accent transition-colors duration-300"
         >
           {EMAIL_ADDRESS}
-        </Link>
+        </a>
       </div>
     </>
   );
