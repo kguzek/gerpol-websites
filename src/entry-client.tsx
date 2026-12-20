@@ -1,7 +1,5 @@
 import { hydrateRoot } from "react-dom/client";
 
-import "@fontsource-variable/geist/wght.css";
-import "@fontsource-variable/geist-mono/wght.css";
 import "./app/globals.css";
 
 import type { SiteId } from "./site";
