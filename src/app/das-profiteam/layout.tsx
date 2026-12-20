@@ -5,7 +5,7 @@ import Script from "next/script";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Banner } from "@/components/navigation/banner";
-import { DAS_PROFITEAM, DAS_PROFITEAM_URL, TRAUM_BAD_URL } from "@/lib/constants";
+import { DAS_PROFITEAM_URL, TRAUM_BAD_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title:
@@ -47,7 +47,6 @@ export default function DasProfiteamLayout({ children }: { children: ReactNode }
       <Hero />
       <main className="grow px-4 sm:px-10 md:px-28">{children}</main>
       <Footer
-        contactFromEmail={`Das Profiteam <das-profiteam@${DAS_PROFITEAM}>`}
         ctaText="Suchen Sie einen Spezialisten für die Badrenovierung?"
         ctaLabel={`Besuchen Sie ${TRAUM_BAD_URL}`}
         ctaUrl={TRAUM_BAD_URL}

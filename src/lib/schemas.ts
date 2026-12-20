@@ -16,7 +16,6 @@ export const contactFormSchema = z.object({
     }),
   message: z.string().nonempty({ message: "Bitte geben Sie eine Nachricht ein." }),
   attachments: z.array(z.instanceof(File)),
-  token: z.string().nonempty({ message: "Bitte mit Cloudflare verifizieren." }),
 });
 
 export type ContactFormSchema = z.infer<typeof contactFormSchema>;

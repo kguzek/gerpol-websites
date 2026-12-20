@@ -7,12 +7,10 @@ import { Contact } from "./contact";
 import { ContactForm } from "./contact-form";
 
 export function Footer({
-  contactFromEmail,
   ctaText,
   ctaLabel,
   ctaUrl,
 }: {
-  contactFromEmail: string;
   ctaLabel: string;
   ctaText: string;
   ctaUrl: string;
@@ -33,7 +31,7 @@ export function Footer({
           </div>
           <Contact />
         </address>
-        <ContactForm fromEmail={contactFromEmail} />
+        <ContactForm />
       </div>
       <hr className="border-accent absolute left-0 w-full" />
       <footer className="mb-2 pt-2 text-center">
