@@ -9,6 +9,7 @@
   "scripts": {
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir .prerender && node scripts/prerender.mjs",
     "dev": "vite --port 3000",
+    "export:site": "node scripts/export-site.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",

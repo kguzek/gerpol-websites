@@ -24,6 +24,12 @@ curl -H 'Host: traum-bad-berlin.de' http://localhost:3000/
 curl -H 'Host: das-profiteam-berlin.de' http://localhost:3000/
 ```
 
+### Deploy either site by itself
+
+After `pnpm build`, run `pnpm export:site das-profiteam` or `pnpm export:site traum-bad`. The respective `dist/standalone/<site>/` folder is a complete static document root, including the site's own `index.html`, `404.html`, and its JS, CSS and images. Point a static host or nginx `root` at that folder and configure `/404.html` as the error page. If replacing the combined nginx deployment, redirect that site's old prefixed homepage URL to `/`.
+
+## Contact form
+
 The contact form validates and stages attachments in the browser. At submission it displays an unavailable message and records `contact-form-unavailable` in the site's existing Umami project. If the submission includes attachments, it also records `attachment-upload-unavailable`. Neither event includes form data or file details. The phone and email links remain available.
 
 ## Copyright

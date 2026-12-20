@@ -78,3 +78,23 @@ test("shared public files and removed server endpoints", async () => {
   const upload = await get("/api/uploadshad", host);
   assert.equal(upload.status, 404);
 });
+
+test("local previews have deterministic routes without a recognized hostname", async () => {
+  const unknown = "localhost";
+  const root = await get("/", unknown);
+  assert.equal(root.status, 404);
+  assert.match(root.body, /404 Seite nicht gefunden/);
+  assert.doesNotMatch(root.body, /data-website-id/);
+
+  for (const [site, heading, analyticsId] of sites) {
+    const preview = await get(`/${site}/`, unknown);
+    assert.equal(preview.status, 200);
+    assert.match(preview.body, heading);
+    assert.ok(preview.body.includes(`data-website-id="${analyticsId}"`));
+
+    const missing = await get(`/${site}/falsche-seite`, unknown);
+    assert.equal(missing.status, 404);
+    assert.ok(missing.body.includes(`data-website-id="${analyticsId}"`));
+  }
+  assert.match((await get("/test", unknown)).body, /Unsere Leistungen/);
+});
