@@ -1,7 +1,5 @@
 import { hydrateRoot } from "react-dom/client";
 
-import "./app/globals.css";
-
 import type { SiteId } from "./site";
 import { Site } from "./site";
 

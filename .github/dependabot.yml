@@ -20,16 +20,6 @@ updates:
           - "react"
           - "react-dom"
 
-      next:
-        patterns:
-          - "next"
-          - "@next/*"
-          - "eslint-config-next"
-
-      aws-sdk:
-        patterns:
-          - "@aws-sdk/*"
-
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

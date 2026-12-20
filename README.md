@@ -13,7 +13,17 @@ Use Node.js 24 and pnpm 12. Run `pnpm install --frozen-lockfile` and `pnpm dev`,
 
 `pnpm build` creates the deployable `dist/` directory, with prerendered HTML for both homepages and their 404 pages, shared JavaScript and CSS, and responsive WebP images. React hydrates the prerendered pages to enable the gallery and contact UI. `pnpm preview` serves the build at `/das-profiteam/` and `/traum-bad/`.
 
+Run `pnpm types:check`, `pnpm lint`, `pnpm format:check` and `pnpm knip` before opening a pull request. Knip checks for unused files, exports and dependencies in CI.
+
 ## Deployment
+
+### GitHub Pages
+
+`.github/workflows/cd.yml` builds and verifies the standalone Das Profiteam export on pull requests, then publishes it to GitHub Pages on pushes to `main`. It can also be run manually from `main`. The workflow follows the CD structure used in [website](https://github.com/kguzek/website/blob/main/.github/workflows/cd.yml) and [kuma-manager](https://github.com/kguzek/kuma-manager/blob/main/.github/workflows/cd.yml).
+
+Repository Settings → Pages must use **GitHub Actions** with the custom domain `das-profiteam-berlin.de`. Only `dist/standalone/das-profiteam/` is uploaded, including its prerendered homepage, site-specific 404 page and `CNAME`; no deployment secrets are required. The workflow rejects a different domain or repository subpath because assets use root-relative URLs. Traum Bad is not published by this workflow and needs a separate static host or Pages repository.
+
+### Combined nginx deployment
 
 Run `docker compose up -d --build` to serve the static build over nginx on port 3000. You can set `GERPOL_PORT` to change the published host port. No application or analytics secrets are required at build time or runtime.
 

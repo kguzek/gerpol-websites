@@ -6,7 +6,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores(["dist/**", ".prerender/**", ".next/**", "next-env.d.ts"]),
+  globalIgnores(["dist/**", ".prerender/**"]),
   tseslint.configs.recommended,
   {
     files: ["**/*.{ts,tsx}"],

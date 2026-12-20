@@ -17,5 +17,3 @@ export const contactFormSchema = z.object({
   message: z.string().nonempty({ message: "Bitte geben Sie eine Nachricht ein." }),
   attachments: z.array(z.instanceof(File)),
 });
-
-export type ContactFormSchema = z.infer<typeof contactFormSchema>;

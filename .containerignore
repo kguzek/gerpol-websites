@@ -3,7 +3,6 @@ node_modules
 .gitignore
 *.md
 dist
-.next
 *.sh
 .prerender
 .env*
