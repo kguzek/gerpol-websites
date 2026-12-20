@@ -1,5 +1,3 @@
-"use client";
-
 import { Root as LabelPrimitiveRoot } from "@radix-ui/react-label";
 
 import { cn } from "@/lib/utils";

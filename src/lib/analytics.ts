@@ -7,5 +7,15 @@ declare global {
 }
 
 export function trackUnavailable(action: UnavailableAction) {
-  void window.umami?.track(`${action}-unavailable`)?.catch(() => undefined);
+  const send = () => {
+    void Promise.resolve(window.umami?.track(`${action}-unavailable`)).catch(
+      () => undefined,
+    );
+  };
+
+  if (window.umami) {
+    send();
+  } else {
+    document.getElementById("umami")?.addEventListener("load", send, { once: true });
+  }
 }

@@ -1,5 +1,3 @@
-"use client";
-
 import type { DropzoneProps, FileRejection } from "react-dropzone";
 import * as React from "react";
 import { UploadIcon, X } from "lucide-react";

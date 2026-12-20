@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { House } from "lucide-react";
 
 import { Heading } from "../heading";
@@ -20,7 +19,7 @@ export function Footer({
       <div className="text-center">
         <p>{ctaText}</p>
         <Button asChild variant="outline" className="my-4">
-          <Link href={ctaUrl}>{ctaLabel}</Link>
+          <a href={ctaUrl}>{ctaLabel}</a>
         </Button>
       </div>
       <Heading>Kontakt aufnehmen</Heading>
@@ -36,12 +35,12 @@ export function Footer({
       <hr className="border-accent absolute left-0 w-full" />
       <footer className="mb-2 pt-2 text-center">
         Erstellt mit 🤍 von{" "}
-        <Link
+        <a
           href="https://www.guzek.uk"
           className="text-accent transition-all duration-300 hover:underline"
         >
           Konrad Guzek
-        </Link>
+        </a>
       </footer>
     </div>
   );

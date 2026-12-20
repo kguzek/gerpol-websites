@@ -2,19 +2,29 @@
 
 ## Introduction
 
-This project is a modern web application built for a home renovation services company. It showcases a contractor directory and a user-friendly interface designed with Lucide icons. The Next.js application contains two websites with shared components and files, differentiated by request URL.
+This project contains two websites for a home renovation company. They share React components, Tailwind styles and static assets.
 
-### Links
+- [Das Profiteam](https://das-profiteam-berlin.de)
+- [Traum Bad](https://traum-bad-berlin.de)
 
-- https://das-profiteam-berlin.de
-- https://traum-bad-berlin.de
+## Development
 
-## Technologies Used
+Use Node.js 24 and pnpm 12. Run `pnpm install --frozen-lockfile` and `pnpm dev`, then open [Das Profiteam](http://localhost:3000/das-profiteam) or [Traum Bad](http://localhost:3000/traum-bad).
 
-- Next.js: Utilized for server-side rendering and static site generation.
-- TypeScript: Ensures a robust and maintainable codebase.
-- Tailwind CSS: Provides a responsive and customizable design system.
-- Lucide Icons: Adds a modern touch to the user interface.
+`pnpm build` creates the deployable `dist/` directory, with prerendered HTML for both homepages and their 404 pages, shared JavaScript and CSS, and responsive WebP images. React hydrates the prerendered pages to enable the gallery and contact UI. `pnpm preview` serves the build at `/das-profiteam/` and `/traum-bad/`.
+
+## Deployment
+
+Run `docker compose up -d --build` to serve the static build over nginx on port 3000. You can set `GERPOL_PORT` to change the published host port. No application or analytics secrets are required at build time or runtime.
+
+Forward the public domains to that port, preserving the original `Host` header. nginx selects the appropriate site at `/`, retains its prefixed homepage URL, serves site-specific 404s, and redirects the two `www` hostnames to the canonical HTTPS domains. For a local routing check:
+
+```sh
+curl -H 'Host: traum-bad-berlin.de' http://localhost:3000/
+curl -H 'Host: das-profiteam-berlin.de' http://localhost:3000/
+```
+
+The contact form validates and stages attachments in the browser. At submission it displays an unavailable message and records `contact-form-unavailable` in the site's existing Umami project. If the submission includes attachments, it also records `attachment-upload-unavailable`. Neither event includes form data or file details. The phone and email links remain available.
 
 ## Copyright
 
